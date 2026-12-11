@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #111111;
+  --color-on-surface: #F4F0E7;
+  --color-surface-secondary: #1B1B1B;
+  --color-on-surface-secondary: #F4F0E7;
+  --color-card: #242424;
+  --color-on-card: #F4F0E7;
+  --color-card-elevated: #2C2C2C;
+  --color-on-card-elevated: #F4F0E7;
+  --color-on-surface-variant: #999999;
+  --color-primary: #B44A38;
+  --color-on-primary: #F4F0E7;
+  --color-primary-hover: #C95744;
+  --color-on-primary-hover: #0F0F0F;
+  --color-outline: #383838;
+  --color-outline-subtle: #2A2A2A;
+  --color-success: #4E8C62;
+  --color-on-success: #171616;
+  --color-warning: #C88A36;
+  --color-on-warning: #111111;
+  --color-error: #C84B4B;
+  --color-on-error: #FDFDFB;
+
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Poppins", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+  --font-label: "Poppins", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html, body {
+    background-color: #111111;
+    color: #F4F0E7;
+    font-family: "Poppins", system-ui, sans-serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #383838 #111111;
+  }
+}
+
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 14px,
+    #2A2A2A 14px,
+    #2A2A2A 20px
+  );
+}

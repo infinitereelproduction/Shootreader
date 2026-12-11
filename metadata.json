@@ -1,0 +1,6 @@
+{
+  "name": "FRAME STUDY",
+  "description": "Personal cinematography analysis studio for local frame-by-frame video study, shot breakdown, and archival export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

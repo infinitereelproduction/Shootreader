@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRAME STUDY — Import Movie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1bc5326b04761962===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#111111',
+        'on-surface': '#F4F0E7',
+        'surface-secondary': '#1B1B1B',
+        'on-surface-secondary': '#F4F0E7',
+        'card': '#242424',
+        'on-card': '#F4F0E7',
+        'card-elevated': '#2C2C2C',
+        'on-card-elevated': '#F4F0E7',
+        'on-surface-variant': '#999999',
+        'primary': '#B44A38',
+        'on-primary': '#F4F0E7',
+        'primary-hover': '#C95744',
+        'on-primary-hover': '#0F0F0F',
+        'outline': '#383838',
+        'outline-subtle': '#2A2A2A',
+        'success': '#4E8C62',
+        'on-success': '#171616',
+        'warning': '#C88A36',
+        'on-warning': '#111111',
+        'error': '#C84B4B',
+        'on-error': '#FDFDFB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wght@5..1200,500;5..1200,600&amp;family=Poppins:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR (SHARED SHELL) -->
+  <header class="bg-surface-secondary border-b border-outline px-gutter-xl h-14 flex items-center justify-between gap-gutter-lg shrink-0">
+    <div class="flex items-center gap-gutter-md shrink-0">
+      <div class="w-8 h-8 rounded-sm bg-primary flex items-center justify-center text-on-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">movie_filter</span>
+      </div>
+      <div class="flex flex-col">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface tracking-widest leading-none">FRAME STUDY</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant leading-none mt-1">CINEMATOGRAPHY ANALYSIS STUDIO</span>
+      </div>
+    </div>
+
+    <div class="hidden md:flex items-center gap-gutter-md bg-surface border border-outline rounded-sm px-gutter-lg py-gutter-xs">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">NO MOVIE LOADED</span>
+    </div>
+
+    <nav class="flex items-center gap-gutter-sm shrink-0" aria-label="Workspace actions">
+      <span class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline text-on-surface-variant mr-gutter-xs">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">LOCAL MODE</span>
+      </span>
+
+      <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-card text-on-card border border-outline hover:bg-card-elevated transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">folder_open</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Open Movie</span>
+      </button>
+
+      <button type="button" disabled data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-secondary text-on-surface-variant border border-outline-subtle cursor-not-allowed">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">save</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Save Project</span>
+      </button>
+
+      <button type="button" disabled data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-secondary text-on-surface-variant border border-outline-subtle cursor-not-allowed">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">ios_share</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Export Study</span>
+      </button>
+
+      <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Settings" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface border border-outline hover:bg-card-elevated transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">settings</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- EMPTY STATE WORKSPACE -->
+  <main class="flex-1 relative flex flex-col items-center justify-center p-gutter-xl overflow-hidden">
+    <!-- Subtle Film-Strip Background Visual -->
+    <div class="pointer-events-none select-none w-full max-w-6xl mx-auto grid grid-cols-6 gap-gutter-md opacity-25 mb-section" aria-hidden="true">
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+    </div>
+
+    <!-- Central Editorial Import Card -->
+    <section class="w-full max-w-2xl bg-surface-secondary border border-outline rounded p-section flex flex-col items-center text-center gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">STUDY CINEMA. FRAME BY FRAME.</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose mx-auto text-pretty">
+          Import a movie from your computer and build your own cinematography breakdown.
+        </p>
+      </div>
+
+      <!-- Drag-and-Drop Upload Area -->
+      <label class="w-full border border-dashed border-outline hover:border-primary bg-surface rounded p-section flex flex-col items-center justify-center gap-gutter-md cursor-pointer transition-colors duration-state-change">
+        <input type="file" accept=".mp4,.webm,.mov,video/*" class="sr-only">
+        <div class="w-12 h-12 rounded-sm bg-card border border-outline flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">theaters</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Drop your local video file here</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Supported formats: MP4, WebM, MOV (subject to browser support)</span>
+        </div>
+        <span data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover transition-colors duration-state-change uppercase tracking-wider mt-gutter-xs">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">IMPORT MOVIE</span>
+        </span>
+      </label>
+
+      <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Files stay on your computer. No cloud uploads, no external URLs, no automated detection.</span>
+      </div>
+    </section>
+
+    <!-- Subtle Bottom Film-Strip Visual -->
+    <div class="pointer-events-none select-none w-full max-w-6xl mx-auto grid grid-cols-6 gap-gutter-md opacity-25 mt-section" aria-hidden="true">
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+      <div class="aspect-video bg-surface-secondary border border-outline rounded-xs"></div>
+    </div>
+  </main>
+
+
+
+</body></html>

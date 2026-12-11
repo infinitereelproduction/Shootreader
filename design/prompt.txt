@@ -1,0 +1,550 @@
+FRAME STUDY — FULL APPLICATION DEVELOPMENT
+Act as a senior frontend architect, React developer, UI/UX designer and professional cinematography workflow specialist.
+Build a complete, production-quality web application named FRAME STUDY.
+Tagline: STUDY CINEMA. FRAME BY FRAME.
+This is a personal cinematography analysis studio where users import local movie files, play them, capture individual frames manually, and create detailed cinematography breakdowns.
+IMPORTANT: Build the actual working application, not just a UI prototype or static mockup.
+1. TECHNICAL STACK
+Use:
+
+
+React with functional components.
+
+Vite.
+
+JavaScript (not TypeScript).
+
+Tailwind CSS.
+
+Lucide React for icons.
+
+HTML5 Video API.
+
+Canvas API for frame capture.
+
+IndexedDB for persistent local projects and captured frames.
+
+JSZip for ZIP exports.
+
+jsPDF for PDF exports.
+Use modular, reusable React components.
+Avoid unnecessary dependencies.
+Do not introduce:
+
+
+Backend services.
+
+Authentication.
+
+Login or registration.
+
+Gemini API.
+
+OpenAI API.
+
+Any AI functionality.
+
+External video processing services.
+
+Cloud storage.
+The application must work locally in the browser.
+2. DESIGN PHILOSOPHY
+Create a premium, human-designed cinematography workstation.
+The interface should feel like a combination of:
+
+
+A professional film editor's workspace.
+
+A cinematographer's personal study journal.
+
+A film-school shot analysis platform.
+
+An editorial film magazine.
+Avoid generic SaaS dashboard aesthetics.
+Avoid excessive gradients, glassmorphism, oversized rounded cards, unnecessary animations and AI-generated-looking layouts.
+Use a sophisticated, restrained visual language.
+Color palette:
+
+
+Main background: #111111
+
+Secondary background: #191919
+
+Panel background: #222222
+
+Primary text: #F5F0E7
+
+Secondary text: #A2A09A
+
+Accent red: #B34B39
+
+Border: #383838
+Typography:
+
+
+Serif headings for film titles and editorial sections.
+
+Modern sans-serif for controls and metadata.
+
+Small uppercase labels for cinematography information.
+Use consistent spacing and visual hierarchy.
+Desktop-first responsive design.
+3. APPLICATION STRUCTURE
+Create these pages:
+
+
+Dashboard
+
+Cinematography Studio
+
+Shot Analysis
+
+Project Library
+
+Settings
+Use React Router or a lightweight routing solution.
+The application should have a persistent navigation system.
+4. DASHBOARD
+Create a cinematic dashboard.
+Header: FRAME STUDY CINEMATOGRAPHY ANALYSIS STUDIO
+Navigation:
+
+
+Dashboard
+
+My Projects
+
+New Study
+
+Settings
+Main section:
+STUDY CINEMA. FRAME BY FRAME.
+Description: "Break down the language of cinema. Capture the frame. Understand the shot. Learn the craft."
+Primary action: NEW CINEMATOGRAPHY STUDY
+Secondary action: OPEN PROJECT
+Display statistics:
+
+
+Total Projects
+
+Total Captured Shots
+
+Analyzed Shots
+
+Study Hours
+Display recent projects with movie thumbnails, project names and shot counts.
+Include a recent activity section.
+5. IMPORT LOCAL MOVIE
+Allow users to import videos from their computer.
+Support browser-compatible:
+
+
+MP4
+
+WebM
+
+MOV, when supported by the browser.
+Provide:
+
+
+File picker.
+
+Drag and drop.
+
+File name.
+
+File size.
+
+Video duration.
+
+Video dimensions.
+Use URL.createObjectURL for local video playback.
+Never upload the video to a server.
+Show appropriate error messages for unsupported codecs and invalid files.
+6. CINEMATOGRAPHY WORKSPACE
+This is the application's primary screen.
+Create a three-part layout.
+LEFT SIDEBAR:
+
+
+Project details.
+
+Scene list.
+
+Captured shots.
+
+Project navigation.
+CENTER: Large cinematic video player.
+RIGHT SIDEBAR: Shot details and analysis.
+Video player controls:
+
+
+Play.
+
+Pause.
+
+Frame backward.
+
+Frame forward.
+
+Rewind 5 seconds.
+
+Forward 5 seconds.
+
+Playback speed.
+
+Volume.
+
+Fullscreen.
+
+Timeline scrubber.
+
+Current timecode.
+
+Total duration.
+Support playback speeds: 0.25x, 0.5x, 0.75x, 1x, 1.5x and 2x.
+Implement frame-by-frame navigation using requestVideoFrameCallback when supported, with a suitable fallback.
+Display the current video timestamp.
+7. FRAME CAPTURE ENGINE
+Implement real frame extraction.
+When the user clicks CAPTURE FRAME:
+
+
+Read the currently displayed frame from the HTML5 video element.
+
+Draw it to an HTML Canvas.
+
+Export the frame as an image.
+
+Save the image blob in IndexedDB.
+
+Create a new shot record.
+
+Generate its timestamp metadata.
+
+Add the shot to the timeline.
+
+Show a capture confirmation.
+Use the original video frame, not a generated thumbnail.
+Preserve the video's aspect ratio and original frame resolution.
+Handle browser canvas security and unsupported video situations gracefully.
+The capture function must work with locally imported videos.
+8. SHOT TIMELINE
+Create a visual timeline containing captured frames.
+Every shot card should display:
+
+
+Captured thumbnail.
+
+Shot number.
+
+Timestamp.
+
+Shot title.
+
+Shot size.
+
+Camera angle.
+
+Analysis status.
+Allow:
+
+
+Select shot.
+
+Edit shot.
+
+Delete shot.
+
+Duplicate shot.
+
+Reorder shots.
+
+Jump to shot timestamp.
+
+Add a new shot.
+
+Mark shot as analyzed.
+Provide two display modes:
+A. Horizontal filmstrip. B. Thumbnail grid.
+The main timeline must follow chronological order.
+Also provide a recent captures strip showing the latest captured shots first.
+9. SHOT ANALYSIS FORM
+When a shot is selected, open a detailed editing panel.
+SHOT DETAILS:
+
+
+Shot number.
+
+Shot title.
+
+Scene name.
+
+Timestamp.
+
+Description.
+SHOT SIZE:
+
+
+Extreme Wide Shot.
+
+Wide Shot.
+
+Full Shot.
+
+Medium Wide Shot.
+
+Medium Shot.
+
+Medium Close-Up.
+
+Close-Up.
+
+Extreme Close-Up.
+
+Insert Shot.
+CAMERA ANGLE:
+
+
+Eye Level.
+
+Low Angle.
+
+High Angle.
+
+Dutch Angle.
+
+Bird's Eye View.
+
+Worm's Eye View.
+
+Over-the-Shoulder.
+
+POV.
+CAMERA MOVEMENT:
+
+
+Static.
+
+Pan.
+
+Tilt.
+
+Dolly In.
+
+Dolly Out.
+
+Tracking.
+
+Crane.
+
+Handheld.
+
+Steadicam.
+
+Zoom In.
+
+Zoom Out.
+
+Whip Pan.
+COMPOSITION:
+
+
+Rule of Thirds.
+
+Symmetry.
+
+Leading Lines.
+
+Negative Space.
+
+Foreground Framing.
+
+Deep Focus.
+
+Shallow Focus.
+
+Layered Composition.
+LIGHTING:
+
+
+Natural Lighting.
+
+Hard Lighting.
+
+Soft Lighting.
+
+Backlighting.
+
+Silhouette.
+
+Practical Lighting.
+
+High Contrast.
+FOCUS:
+
+
+Deep Focus.
+
+Shallow Focus.
+
+Rack Focus.
+
+Pull Focus.
+
+Selective Focus.
+PERSONAL OBSERVATIONS:
+Provide a large text editor with these prompts:
+
+
+What makes this shot effective?
+
+What is the director communicating?
+
+How is the character positioned?
+
+How does camera movement affect the emotion?
+
+How is lighting contributing to the scene?
+
+What can I learn from this shot?
+
+How would I recreate this shot?
+Allow users to save all fields manually.
+10. SCENE MANAGEMENT
+Users should be able to organize shots into scenes.
+Create:
+
+
+Add Scene.
+
+Rename Scene.
+
+Delete Scene.
+
+Move Shot Between Scenes.
+
+Scene Description.
+
+Scene Notes.
+Each scene should have its own collection of shots.
+11. PROJECT MANAGEMENT
+Allow users to create multiple projects.
+Project properties:
+
+
+Movie title.
+
+Director.
+
+Cinematographer.
+
+Release year.
+
+Genre.
+
+Personal project description.
+
+Study date.
+Allow editing and deleting projects.
+Persist project metadata and captured frame blobs in IndexedDB.
+Do not attempt to store the full video in browser storage without checking storage availability and quota.
+If the original movie is not available after reopening the application, ask the user to select the original file again. Reconnect it to the existing project without losing saved shot data.
+12. LOCAL DATA PERSISTENCE
+Use IndexedDB.
+Create separate object stores for:
+
+
+Projects.
+
+Scenes.
+
+Shots.
+
+Frame images.
+
+Settings.
+Ensure:
+
+
+Projects survive page refresh.
+
+Captured frames survive page refresh.
+
+Shot notes survive page refresh.
+
+Scene organization survives page refresh.
+
+Deleting a project cleans up associated data.
+Do not use localStorage for large image blobs.
+13. EXPORT FUNCTIONALITY
+Implement functional exports.
+A. PDF STUDY REPORT
+Include:
+
+
+Project title.
+
+Movie information.
+
+Captured frame images.
+
+Shot numbers.
+
+Timestamps.
+
+Camera angles.
+
+Shot sizes.
+
+Camera movements.
+
+Lighting.
+
+Composition.
+
+Personal observations.
+B. JSON PROJECT EXPORT
+Export complete project metadata and shot details.
+C. CSV SHOT LIST
+Export shot numbers, timestamps, scene names, camera details and descriptions.
+D. ZIP FRAME EXPORT
+Export captured frame images with descriptive filenames.
+Example: FRAME_STUDY/ Project_Name/ Frames/ Shot_001_00-00-12.png Shot_002_00-00-18.png project.json shot-list.csv
+14. KEYBOARD SHORTCUTS
+Implement:
+
+
+Space: Play/Pause.
+
+Left Arrow: Previous frame.
+
+Right Arrow: Next frame.
+
+Shift + Left: Rewind 5 seconds.
+
+Shift + Right: Forward 5 seconds.
+
+C: Capture frame.
+
+F: Fullscreen.
+
+Escape: Close dialogs.
+Do not trigger shortcuts while the user is typing in an input or textarea.
+Show keyboard shortcuts in a help dialog.
+15. APPLICATION QUALITY
+Every button must perform its intended action.
+Every form must save data.
+Every project must persist.
+Every captured frame must be a real image extracted from the imported movie.
+Show loading, empty, success and error states.
+Handle missing video files and browser storage failures gracefully.
+Use reusable components and maintain a clean project structure.
+Do not create placeholder buttons.
+Do not leave important functionality as TODO comments.
+16. FINAL DELIVERABLE
+Build the complete React + Vite JavaScript application.
+Prioritize a working video player, accurate frame capture, persistent shot timeline and useful cinematography analysis.
+Start by implementing the application shell, dashboard, local video import, player and frame capture engine.
+Then implement shot analysis, project persistence, scene management and exports.
+The final application should feel like a professional personal film-school tool that an aspiring film director can use every day to study cinema. You can hotlink images from the html

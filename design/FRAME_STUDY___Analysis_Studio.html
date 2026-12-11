@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRAME STUDY — Analysis Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1bc5326b04761962===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#111111',
+        'on-surface': '#F4F0E7',
+        'surface-secondary': '#1B1B1B',
+        'on-surface-secondary': '#F4F0E7',
+        'card': '#242424',
+        'on-card': '#F4F0E7',
+        'card-elevated': '#2C2C2C',
+        'on-card-elevated': '#F4F0E7',
+        'on-surface-variant': '#999999',
+        'primary': '#B44A38',
+        'on-primary': '#F4F0E7',
+        'primary-hover': '#C95744',
+        'on-primary-hover': '#0F0F0F',
+        'outline': '#383838',
+        'outline-subtle': '#2A2A2A',
+        'success': '#4E8C62',
+        'on-success': '#171616',
+        'warning': '#C88A36',
+        'on-warning': '#111111',
+        'error': '#C84B4B',
+        'on-error': '#FDFDFB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wght@5..1200,500;5..1200,600&amp;family=Poppins:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .film-sprockets { background-image: repeating-linear-gradient(to right, transparent 0, transparent 14px, #2A2A2A 14px, #2A2A2A 20px); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-surface-secondary border-b border-outline px-gutter-xl h-14 flex items-center justify-between gap-gutter-lg shrink-0">
+    <!-- Left: Brand -->
+    <div class="flex items-center gap-gutter-md shrink-0">
+      <div class="w-8 h-8 rounded-sm bg-primary flex items-center justify-center text-on-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">movie_filter</span>
+      </div>
+      <div class="flex flex-col">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface tracking-widest leading-none">FRAME STUDY</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant leading-none mt-1">CINEMATOGRAPHY ANALYSIS STUDIO</span>
+      </div>
+    </div>
+
+    <!-- Center: Active Project & Movie -->
+    <div class="hidden md:flex items-center gap-gutter-md bg-surface border border-outline rounded-sm px-gutter-lg py-gutter-xs">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">PROJECT</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">The Animal Reveal</span>
+      </div>
+      <span class="text-outline" aria-hidden="true">|</span>
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">FILM</span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none">RRR</span>
+      </div>
+    </div>
+
+    <!-- Right: Global Actions + Local Mode -->
+    <nav class="flex items-center gap-gutter-sm shrink-0" aria-label="Workspace actions">
+      <span class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline text-on-surface-variant mr-gutter-xs">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">LOCAL MODE</span>
+      </span>
+
+      <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-card text-on-card border border-outline hover:bg-card-elevated transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">folder_open</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Open Movie</span>
+      </button>
+
+      <button type="button" id="top-save-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-card text-on-card border border-outline hover:bg-card-elevated transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">save</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Save Project</span>
+      </button>
+
+      <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-card text-on-card border border-outline hover:bg-card-elevated transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">ios_share</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Export Study</span>
+      </button>
+
+      <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Settings" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface border border-outline hover:bg-card-elevated transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">settings</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- PROJECT PROGRESS HEADER -->
+  <section class="bg-surface-secondary border-b border-outline px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md shrink-0" aria-label="Project progress and statistics">
+    <div class="flex items-center gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">CURRENT SHOT:</span>
+        <span id="progress-shot-counter" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">04 / 12</span>
+      </div>
+      <div class="w-36 h-1.5 bg-surface rounded-full overflow-hidden border border-outline">
+        <div class="h-full bg-primary w-1/3"></div>
+      </div>
+      <div class="hidden sm:flex items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SELECTED SHOT SIZE:</span>
+        <span id="progress-shot-size" data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-xs bg-card border border-outline text-on-surface">LOW-ANGLE WIDE</span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-xl">
+      <div class="flex items-center gap-gutter-xs">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">12</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Captured Frames</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">4</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Scenes</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">9</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Analyzed Shots</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">00:48:20</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Study Duration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE SPLIT: LEFT (VIDEO + TIMELINE) / RIGHT (SHOT ANALYSIS PANEL) -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+
+    <!-- LEFT/CENTER WORKSPACE (8 cols on lg) -->
+    <div class="lg:col-span-8 xl:col-span-9 flex flex-col border-b lg:border-b-0 lg:border-r border-outline min-w-0">
+
+      <!-- VIDEO PLAYER WORKSPACE -->
+      <section class="bg-surface p-gutter-xl flex flex-col gap-gutter-md border-b border-outline" aria-label="Video player workspace">
+        <!-- 16:9 Cinema Frame -->
+        <div class="relative w-full max-w-4xl mx-auto aspect-video bg-surface-secondary border border-outline rounded-xs overflow-hidden">
+          <img id="active-player-frame" src="https://lh3.googleusercontent.com/aida/ALJJyrD2uHMBT2d_xIymn-NAqkNRSbut0AiPFe0_tdZ3XyuLdP82v_LkpnIV1bOHI5u1WdVnxhiIdQf7q7Y-BvMEayUWVCxncqQed7CZddYHaj9c4geBt5Bc1bgScUGr0lJuQR08bCNjgdKPvvKNxQGcsGCEtkiRc5xL6vz_tVbfgisjNVdknPwsT7PR6IIyOxCPSSVhfQAp1cakyM_cIGkjO4qmKHrctx5xLtr0xlyxpzxBwEPNNRhvJygUpN_alQ" alt="Active movie frame at 00:00:25" class="w-full h-full object-cover" data-stitch-original-src="9f1daa101d2c3a18===../../images/rrr_shot_03_reveal.jpg">
+          <!-- Top-left status badge -->
+          <div class="absolute top-gutter-md left-gutter-md flex items-center gap-gutter-sm bg-surface/90 border border-outline px-gutter-sm py-gutter-xs rounded-xs">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span id="player-state-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">PAUSED</span>
+            <span data-design-text-token="mono-sm" id="player-overlay-tc" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:00:25</span>
+          </div>
+          <!-- Capture confirmation badge (hidden by default, toggled on Capture) -->
+          <div id="capture-toast" class="hidden absolute top-gutter-md right-gutter-md items-center gap-gutter-xs bg-success text-on-success px-gutter-md py-gutter-xs rounded-xs">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">FRAME CAPTURED TO TIMELINE</span>
+          </div>
+        </div>
+
+        <!-- Scrubber & Transport Controls -->
+        <div class="w-full max-w-4xl mx-auto flex flex-col gap-gutter-sm">
+          <!-- Progress Bar -->
+          <div class="flex items-center gap-gutter-md">
+            <span id="current-timestamp" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">00:00:25</span>
+            <div class="relative flex-1 h-2 bg-surface-secondary border border-outline rounded-full cursor-pointer">
+              <div class="absolute left-0 top-0 h-full w-1/4 bg-primary rounded-full"></div>
+              <div class="absolute left-1/4 top-1/2 -translate-y-1/2 w-3 h-3 bg-on-surface border border-surface rounded-full"></div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">03:07:14</span>
+          </div>
+
+          <!-- Transport Row -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+            <!-- Left Transport -->
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Rewind 5 seconds" class="inline-flex items-center justify-center h-8 px-gutter-sm rounded-sm bg-surface-secondary text-on-surface border border-outline hover:bg-card-elevated">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay_5</span>
+              </button>
+              <button type="button" aria-label="Previous frame" class="inline-flex items-center justify-center h-8 px-gutter-sm rounded-sm bg-surface-secondary text-on-surface border border-outline hover:bg-card-elevated">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_previous</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ml-1">-1f</span>
+              </button>
+              <button type="button" id="play-pause-btn" aria-label="Play or pause" class="inline-flex items-center justify-center w-9 h-8 rounded-sm bg-card text-on-card border border-outline hover:bg-card-elevated">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              </button>
+              <button type="button" aria-label="Next frame" class="inline-flex items-center justify-center h-8 px-gutter-sm rounded-sm bg-surface-secondary text-on-surface border border-outline hover:bg-card-elevated">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm mr-1">+1f</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_next</span>
+              </button>
+              <button type="button" aria-label="Forward 5 seconds" class="inline-flex items-center justify-center h-8 px-gutter-sm rounded-sm bg-surface-secondary text-on-surface border border-outline hover:bg-card-elevated">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">forward_5</span>
+              </button>
+            </div>
+
+            <!-- Center Capture Actions -->
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" id="capture-frame-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover transition-colors duration-state-change ease-state-change uppercase tracking-wider cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">CAPTURE FRAME</span>
+              </button>
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-card text-on-card border border-outline hover:bg-card-elevated transition-colors duration-state-change ease-state-change uppercase tracking-wider cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">ADD SHOT NOTE</span>
+              </button>
+            </div>
+
+            <!-- Right Speed / Volume / Fullscreen -->
+            <div class="flex items-center gap-gutter-sm">
+              <div class="inline-flex items-center bg-surface-secondary border border-outline rounded-sm p-0.5">
+                <button type="button" class="px-1.5 py-0.5 font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">0.25x</button>
+                <button type="button" class="px-1.5 py-0.5 font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">0.5x</button>
+                <button type="button" class="px-1.5 py-0.5 font-mono text-mono-sm bg-card text-on-surface rounded-xs">1x</button>
+                <button type="button" class="px-1.5 py-0.5 font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">1.5x</button>
+                <button type="button" class="px-1.5 py-0.5 font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">2x</button>
+              </div>
+              <button type="button" aria-label="Volume" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-secondary text-on-surface border border-outline hover:bg-card-elevated">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="Fullscreen" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-secondary text-on-surface border border-outline hover:bg-card-elevated">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fullscreen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CINEMATOGRAPHY SHOT TIMELINE -->
+      <section class="bg-surface-secondary p-gutter-xl flex-1 flex flex-col gap-gutter-lg" aria-label="Cinematography shot timeline">
+        <!-- Timeline Header + Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cinematography Shot Timeline</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-xs bg-surface border border-outline text-on-surface-variant">CHRONOLOGICAL</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant border border-outline hover:text-on-surface">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Select Multiple</span>
+            </button>
+            <div class="inline-flex items-center bg-surface border border-outline rounded-sm p-0.5">
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-card text-on-surface">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">view_column</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Timeline</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Grid</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Captures Strip (Newest First) -->
+        <div class="bg-surface border border-outline rounded-sm px-gutter-md py-gutter-sm flex items-center gap-gutter-md overflow-x-auto">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant shrink-0">RECENT CAPTURES</span>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-xs bg-card border border-outline hover:border-primary shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzJKn3cXJI5n1FnFfcpnB_ahTS6kK8HOy-rI0ZDPHcCfSQpcnfIz2K34eilI7LkrwBz10EqPs8X24wZzVnxrV0oxYX9_x_EAdnGbhkIrMfAg0WrRMzj1uM9ZtBRzHcaQd1BD4DW1qoVHa9Uzc719hQpzpPyIItP3v2e9KCGklHvQW71QUScPMLXomEOvKqAE9ugJ1Im6PhtpuetEOyTO1C8D3z9hHHNI8Gg69Z6Nzo0HFPPmEwLWRR-M7uMJPVVI06" alt="Shot 05" class="w-10 h-6 object-cover rounded-xs" data-stitch-original-src="13921e40499d5740===../../images/rrr_shot_05_crowd_panic.jpg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">SHOT 05 · 00:00:34</span>
+            </button>
+            <button type="button" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-xs bg-card border border-primary shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2uHMBT2d_xIymn-NAqkNRSbut0AiPFe0_tdZ3XyuLdP82v_LkpnIV1bOHI5u1WdVnxhiIdQf7q7Y-BvMEayUWVCxncqQed7CZddYHaj9c4geBt5Bc1bgScUGr0lJuQR08bCNjgdKPvvKNxQGcsGCEtkiRc5xL6vz_tVbfgisjNVdknPwsT7PR6IIyOxCPSSVhfQAp1cakyM_cIGkjO4qmKHrctx5xLtr0xlyxpzxBwEPNNRhvJygUpN_alQ" alt="Shot 04" class="w-10 h-6 object-cover rounded-xs" data-stitch-original-src="9f1daa101d2c3a18===../../images/rrr_shot_03_reveal.jpg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">SHOT 04 · 00:00:25</span>
+            </button>
+            <button type="button" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-xs bg-card border border-outline hover:border-primary shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrArIV2RsStH9HvtcVjPmt2-cr-lou4QjG79m7Vr-VPw52f_BijgtlO1xQ3MgKpxOLF9_171SJAVvXUJQAbccGfTGUVMTX4ebp0Bj7e-xbE1QYYWSOfdLeKO1OfQdDxRk8Z3A2w-2w_WnZ-k8bX0RpKSlVGwVTbhwZ6v2mazrslljIQnvfYtTyQEchHbsqLIVplL1WapmQMra_NN5wU_tku5EocL9keY5IzTAo_hkl3mocoLcB460fbr_7dRzwoOieF4" alt="Shot 03" class="w-10 h-6 object-cover rounded-xs" data-stitch-original-src="a790f2d75f4bd563===../../images/rrr_shot_04_eye_closeup.jpg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">SHOT 03 · 00:00:21</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Chronological Shot Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- SHOT 01 -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-shot="01" class="shot-card bg-card text-on-card border border-outline hover:border-on-surface-variant rounded overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+            <header class="px-gutter-md py-gutter-sm border-b border-outline flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-card">SHOT 01</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:00:12</span>
+            </header>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvHCDyYPEAQoRsQHuLoMohAtIko9rBAKLO3bZo6ZaPM1GfYuwEEFTSN0kk1nOqQTrUhCyMmVAtZHAUL4JbctZPxp0cHSgrG0JK3j5lu8WO4faDWBaB-dcxh1yv5w_JLIkOLGQq4mXDz7XLAlQm7wKrnV5XBG5Tmowx_MtLmWSJkBhhPWbeIIB2xFx3O-YctjiQVrHLmZZ3UV7ru9PCu0c0iLr4CUCR_lfqcCIsxCgZ3Y7uOhrzpLTryP4" alt="Shot 01: Animals inside the cage" class="w-full aspect-video object-cover bg-surface" data-stitch-original-src="4119e08e6fdaf3bc===../../images/rrr_shot_01_cage.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">WIDE SHOT</span>
+                <span class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">EYE LEVEL</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">STATIC</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-card mt-gutter-xs">Animals inside the cage.</p>
+            </div>
+            <footer class="px-gutter-md py-gutter-xs border-t border-outline-subtle flex items-center justify-between text-on-surface-variant">
+              <span class="material-symbols-outlined text-[15px]" aria-label="Reorder shot">drag_indicator</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-label="Edit shot">edit</span>
+                <span class="material-symbols-outlined text-[15px]" aria-label="Delete shot">delete</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- SHOT 02 -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-shot="02" class="shot-card bg-card text-on-card border border-outline hover:border-on-surface-variant rounded overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+            <header class="px-gutter-md py-gutter-sm border-b border-outline flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-card">SHOT 02</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:00:18</span>
+            </header>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDekf8NgaFdN7YTWrAXjuwXqWxK2MlWyIjs17Cn1AzpPYe7FxD7P2UdDEfhYXZA6t0tfJHfk08LmGldKDv8VnhFEVuZZOj_yzWhfbvO3HGuMBTeIj_RS9VWY27R-Tp4BBIEjOXYkNtar9ags9Z9GPZW4FbfhKaY6Xv7y__c_t6bS7cJrw6U8qkmVh5mChRRlaYftl6S0jyJmAZRFS6bq-gpq9PdwvSYHKm3IM3hVq4QRgUdDEEh6BHt4zA" alt="Shot 02: Character introduction" class="w-full aspect-video object-cover bg-surface" data-stitch-original-src="18cdb6924dc2d22d===../../images/rrr_shot_02_hero.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">MEDIUM SHOT</span>
+                <span class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LOW ANGLE</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">DOLLY IN</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-card mt-gutter-xs">Character introduction.</p>
+            </div>
+            <footer class="px-gutter-md py-gutter-xs border-t border-outline-subtle flex items-center justify-between text-on-surface-variant">
+              <span class="material-symbols-outlined text-[15px]" aria-label="Reorder shot">drag_indicator</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-label="Edit shot">edit</span>
+                <span class="material-symbols-outlined text-[15px]" aria-label="Delete shot">delete</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- SHOT 03 -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-shot="03" class="shot-card bg-card text-on-card border border-outline hover:border-on-surface-variant rounded overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+            <header class="px-gutter-md py-gutter-sm border-b border-outline flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-card">SHOT 03</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:00:21</span>
+            </header>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArIV2RsStH9HvtcVjPmt2-cr-lou4QjG79m7Vr-VPw52f_BijgtlO1xQ3MgKpxOLF9_171SJAVvXUJQAbccGfTGUVMTX4ebp0Bj7e-xbE1QYYWSOfdLeKO1OfQdDxRk8Z3A2w-2w_WnZ-k8bX0RpKSlVGwVTbhwZ6v2mazrslljIQnvfYtTyQEchHbsqLIVplL1WapmQMra_NN5wU_tku5EocL9keY5IzTAo_hkl3mocoLcB460fbr_7dRzwoOieF4" alt="Shot 03: Predator eye tension" class="w-full aspect-video object-cover bg-surface" data-stitch-original-src="a790f2d75f4bd563===../../images/rrr_shot_04_eye_closeup.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">EXTREME CLOSE-UP</span>
+                <span class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">EYE LEVEL</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">STATIC</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-card mt-gutter-xs">Tiger gaze inside smoke.</p>
+            </div>
+            <footer class="px-gutter-md py-gutter-xs border-t border-outline-subtle flex items-center justify-between text-on-surface-variant">
+              <span class="material-symbols-outlined text-[15px]" aria-label="Reorder shot">drag_indicator</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-label="Edit shot">edit</span>
+                <span class="material-symbols-outlined text-[15px]" aria-label="Delete shot">delete</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- SHOT 04 (SELECTED) -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-shot="04" class="shot-card bg-card text-on-card border-2 border-primary rounded overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+            <header class="px-gutter-md py-gutter-sm border-b border-outline flex items-center justify-between bg-card-elevated">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-card">SHOT 04</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">00:00:25</span>
+            </header>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2uHMBT2d_xIymn-NAqkNRSbut0AiPFe0_tdZ3XyuLdP82v_LkpnIV1bOHI5u1WdVnxhiIdQf7q7Y-BvMEayUWVCxncqQed7CZddYHaj9c4geBt5Bc1bgScUGr0lJuQR08bCNjgdKPvvKNxQGcsGCEtkiRc5xL6vz_tVbfgisjNVdknPwsT7PR6IIyOxCPSSVhfQAp1cakyM_cIGkjO4qmKHrctx5xLtr0xlyxpzxBwEPNNRhvJygUpN_alQ" alt="Shot 04: Animal reveal" class="w-full aspect-video object-cover bg-surface" data-stitch-original-src="9f1daa101d2c3a18===../../images/rrr_shot_03_reveal.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">LOW-ANGLE WIDE</span>
+                <span class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LOW ANGLE</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">CRANE</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-card mt-gutter-xs">Animal reveal.</p>
+            </div>
+            <footer class="px-gutter-md py-gutter-xs border-t border-outline-subtle flex items-center justify-between text-on-surface-variant">
+              <span class="material-symbols-outlined text-[15px]" aria-label="Reorder shot">drag_indicator</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-label="Edit shot">edit</span>
+                <span class="material-symbols-outlined text-[15px]" aria-label="Delete shot">delete</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT PANEL: SHOT ANALYSIS PANEL (4 cols on lg, 3 on xl) -->
+    <aside class="lg:col-span-4 xl:col-span-3 bg-surface-secondary p-gutter-xl flex flex-col gap-gutter-lg" aria-label="Shot analysis panel">
+      <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SHOT ANALYSIS</span>
+          <h2 id="panel-shot-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Shot 04 — Animal Reveal</h2>
+        </div>
+        <span id="save-status-badge" data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-xs bg-surface border border-outline text-on-surface-variant">EDITING</span>
+      </div>
+
+      <!-- SHOT INFORMATION -->
+      <div class="flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SHOT INFORMATION</span>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SHOT NUMBER</span>
+            <input id="field-shot-number" type="text" value="04" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">TIMESTAMP</span>
+            <input id="field-timestamp" type="text" value="00:00:25" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums focus:border-primary focus:ring-0">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SHOT TITLE</span>
+          <input id="field-shot-title" type="text" value="Animal reveal" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SCENE NAME</span>
+          <input id="field-scene-name" type="text" value="Courtyard Confrontation" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">DESCRIPTION</span>
+          <textarea id="field-description" rows="2" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">Truck gate bursts open in slow motion as tigers and leopards leap through backlit smoke.</textarea>
+        </label>
+      </div>
+
+      <!-- TECHNICAL DROPDOWNS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md pt-gutter-sm border-t border-outline">
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SHOT SIZE</span>
+          <select id="field-shot-size" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+            <option>Extreme Wide Shot</option>
+            <option selected>Wide Shot</option>
+            <option>Full Shot</option>
+            <option>Medium Wide Shot</option>
+            <option>Medium Shot</option>
+            <option>Medium Close-Up</option>
+            <option>Close-Up</option>
+            <option>Extreme Close-Up</option>
+            <option>Insert Shot</option>
+          </select>
+        </label>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">CAMERA ANGLE</span>
+          <select id="field-camera-angle" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+            <option>Eye Level</option>
+            <option selected>Low Angle</option>
+            <option>High Angle</option>
+            <option>Dutch Angle</option>
+            <option>Bird&#39;s Eye View</option>
+            <option>Worm&#39;s Eye View</option>
+            <option>Over-the-Shoulder</option>
+            <option>POV</option>
+          </select>
+        </label>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">CAMERA MOVEMENT</span>
+          <select id="field-camera-movement" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+            <option>Static</option>
+            <option>Pan</option>
+            <option>Tilt</option>
+            <option>Dolly In</option>
+            <option>Dolly Out</option>
+            <option>Tracking</option>
+            <option selected>Crane</option>
+            <option>Handheld</option>
+            <option>Steadicam</option>
+            <option>Zoom In</option>
+            <option>Zoom Out</option>
+            <option>Whip Pan</option>
+          </select>
+        </label>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">COMPOSITION</span>
+          <select id="field-composition" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+            <option>Rule of Thirds</option>
+            <option>Symmetry</option>
+            <option>Leading Lines</option>
+            <option>Negative Space</option>
+            <option>Foreground Framing</option>
+            <option>Deep Focus</option>
+            <option>Shallow Focus</option>
+            <option selected>Layered Composition</option>
+          </select>
+        </label>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LIGHTING</span>
+          <select id="field-lighting" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+            <option>Natural Lighting</option>
+            <option>Hard Lighting</option>
+            <option>Soft Lighting</option>
+            <option selected>Backlighting</option>
+            <option>Silhouette</option>
+            <option>Practical Lighting</option>
+            <option>High Contrast</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- PERSONAL OBSERVATIONS -->
+      <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline flex-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">PERSONAL OBSERVATIONS</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Why does this shot work? What is the director communicating? How do movement, composition, and light shape emotion?
+        </p>
+        <textarea id="field-observations" rows="5" class="w-full bg-surface text-on-surface border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0" placeholder="Write your cinematography study notes...">Placing the camera low beneath the truck bed makes the predators appear mythological as they erupt over the lens. Strong warm backlighting carves silhouettes out of the dense smoke before the audience even registers individual animals.</textarea>
+      </div>
+
+      <button type="button" id="save-shot-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover transition-colors duration-state-change ease-state-change uppercase tracking-wider cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">SAVE SHOT</span>
+      </button>
+    </aside>
+  </main>
+
+  <!-- BOTTOM FILM STRIP -->
+  <footer class="bg-surface-secondary border-t border-outline px-gutter-xl py-gutter-sm flex items-center justify-between gap-gutter-lg shrink-0">
+    <div class="flex items-center gap-gutter-sm shrink-0">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">FILM STRIP</span>
+      <span id="strip-timestamp" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">00:00:25 / 03:07:14</span>
+    </div>
+
+    <div class="flex-1 flex items-center gap-gutter-sm overflow-x-auto py-1 film-sprockets px-gutter-md bg-surface border border-outline rounded-xs">
+      <button type="button" class="strip-marker flex items-center gap-gutter-xs px-gutter-xs py-0.5 rounded-xs bg-card border border-outline hover:border-primary shrink-0" data-shot="01">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvHCDyYPEAQoRsQHuLoMohAtIko9rBAKLO3bZo6ZaPM1GfYuwEEFTSN0kk1nOqQTrUhCyMmVAtZHAUL4JbctZPxp0cHSgrG0JK3j5lu8WO4faDWBaB-dcxh1yv5w_JLIkOLGQq4mXDz7XLAlQm7wKrnV5XBG5Tmowx_MtLmWSJkBhhPWbeIIB2xFx3O-YctjiQVrHLmZZ3UV7ru9PCu0c0iLr4CUCR_lfqcCIsxCgZ3Y7uOhrzpLTryP4" alt="01" class="w-8 h-5 object-cover rounded-xs" data-stitch-original-src="4119e08e6fdaf3bc===../../images/rrr_shot_01_cage.jpg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">01</span>
+      </button>
+      <button type="button" class="strip-marker flex items-center gap-gutter-xs px-gutter-xs py-0.5 rounded-xs bg-card border border-outline hover:border-primary shrink-0" data-shot="02">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDekf8NgaFdN7YTWrAXjuwXqWxK2MlWyIjs17Cn1AzpPYe7FxD7P2UdDEfhYXZA6t0tfJHfk08LmGldKDv8VnhFEVuZZOj_yzWhfbvO3HGuMBTeIj_RS9VWY27R-Tp4BBIEjOXYkNtar9ags9Z9GPZW4FbfhKaY6Xv7y__c_t6bS7cJrw6U8qkmVh5mChRRlaYftl6S0jyJmAZRFS6bq-gpq9PdwvSYHKm3IM3hVq4QRgUdDEEh6BHt4zA" alt="02" class="w-8 h-5 object-cover rounded-xs" data-stitch-original-src="18cdb6924dc2d22d===../../images/rrr_shot_02_hero.jpg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">02</span>
+      </button>
+      <button type="button" class="strip-marker flex items-center gap-gutter-xs px-gutter-xs py-0.5 rounded-xs bg-card border border-outline hover:border-primary shrink-0" data-shot="03">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrArIV2RsStH9HvtcVjPmt2-cr-lou4QjG79m7Vr-VPw52f_BijgtlO1xQ3MgKpxOLF9_171SJAVvXUJQAbccGfTGUVMTX4ebp0Bj7e-xbE1QYYWSOfdLeKO1OfQdDxRk8Z3A2w-2w_WnZ-k8bX0RpKSlVGwVTbhwZ6v2mazrslljIQnvfYtTyQEchHbsqLIVplL1WapmQMra_NN5wU_tku5EocL9keY5IzTAo_hkl3mocoLcB460fbr_7dRzwoOieF4" alt="03" class="w-8 h-5 object-cover rounded-xs" data-stitch-original-src="a790f2d75f4bd563===../../images/rrr_shot_04_eye_closeup.jpg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">03</span>
+      </button>
+      <button type="button" class="strip-marker flex items-center gap-gutter-xs px-gutter-xs py-0.5 rounded-xs bg-primary text-on-primary border border-primary shrink-0" data-shot="04">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2uHMBT2d_xIymn-NAqkNRSbut0AiPFe0_tdZ3XyuLdP82v_LkpnIV1bOHI5u1WdVnxhiIdQf7q7Y-BvMEayUWVCxncqQed7CZddYHaj9c4geBt5Bc1bgScUGr0lJuQR08bCNjgdKPvvKNxQGcsGCEtkiRc5xL6vz_tVbfgisjNVdknPwsT7PR6IIyOxCPSSVhfQAp1cakyM_cIGkjO4qmKHrctx5xLtr0xlyxpzxBwEPNNRhvJygUpN_alQ" alt="04" class="w-8 h-5 object-cover rounded-xs" data-stitch-original-src="9f1daa101d2c3a18===../../images/rrr_shot_03_reveal.jpg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">04</span>
+      </button>
+      <button type="button" class="strip-marker flex items-center gap-gutter-xs px-gutter-xs py-0.5 rounded-xs bg-card border border-outline hover:border-primary shrink-0" data-shot="05">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzJKn3cXJI5n1FnFfcpnB_ahTS6kK8HOy-rI0ZDPHcCfSQpcnfIz2K34eilI7LkrwBz10EqPs8X24wZzVnxrV0oxYX9_x_EAdnGbhkIrMfAg0WrRMzj1uM9ZtBRzHcaQd1BD4DW1qoVHa9Uzc719hQpzpPyIItP3v2e9KCGklHvQW71QUScPMLXomEOvKqAE9ugJ1Im6PhtpuetEOyTO1C8D3z9hHHNI8Gg69Z6Nzo0HFPPmEwLWRR-M7uMJPVVI06" alt="05" class="w-8 h-5 object-cover rounded-xs" data-stitch-original-src="13921e40499d5740===../../images/rrr_shot_05_crowd_panic.jpg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">05</span>
+      </button>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="4119e08e6fdaf3bc===../../images/rrr_shot_01_cage.jpg|||18cdb6924dc2d22d===../../images/rrr_shot_02_hero.jpg|||a790f2d75f4bd563===../../images/rrr_shot_04_eye_closeup.jpg|||9f1daa101d2c3a18===../../images/rrr_shot_03_reveal.jpg|||13921e40499d5740===../../images/rrr_shot_05_crowd_panic.jpg">
+    (function () {
+      const shots = {
+        "01": { img: "https://lh3.googleusercontent.com/aida/ALJJyrCvHCDyYPEAQoRsQHuLoMohAtIko9rBAKLO3bZo6ZaPM1GfYuwEEFTSN0kk1nOqQTrUhCyMmVAtZHAUL4JbctZPxp0cHSgrG0JK3j5lu8WO4faDWBaB-dcxh1yv5w_JLIkOLGQq4mXDz7XLAlQm7wKrnV5XBG5Tmowx_MtLmWSJkBhhPWbeIIB2xFx3O-YctjiQVrHLmZZ3UV7ru9PCu0c0iLr4CUCR_lfqcCIsxCgZ3Y7uOhrzpLTryP4", tc: "00:00:12", title: "Animals inside the cage", size: "Wide Shot", angle: "Eye Level", move: "Static" },
+        "02": { img: "https://lh3.googleusercontent.com/aida/ALJJyrDekf8NgaFdN7YTWrAXjuwXqWxK2MlWyIjs17Cn1AzpPYe7FxD7P2UdDEfhYXZA6t0tfJHfk08LmGldKDv8VnhFEVuZZOj_yzWhfbvO3HGuMBTeIj_RS9VWY27R-Tp4BBIEjOXYkNtar9ags9Z9GPZW4FbfhKaY6Xv7y__c_t6bS7cJrw6U8qkmVh5mChRRlaYftl6S0jyJmAZRFS6bq-gpq9PdwvSYHKm3IM3hVq4QRgUdDEEh6BHt4zA", tc: "00:00:18", title: "Character introduction", size: "Medium Shot", angle: "Low Angle", move: "Dolly In" },
+        "03": { img: "https://lh3.googleusercontent.com/aida/ALJJyrArIV2RsStH9HvtcVjPmt2-cr-lou4QjG79m7Vr-VPw52f_BijgtlO1xQ3MgKpxOLF9_171SJAVvXUJQAbccGfTGUVMTX4ebp0Bj7e-xbE1QYYWSOfdLeKO1OfQdDxRk8Z3A2w-2w_WnZ-k8bX0RpKSlVGwVTbhwZ6v2mazrslljIQnvfYtTyQEchHbsqLIVplL1WapmQMra_NN5wU_tku5EocL9keY5IzTAo_hkl3mocoLcB460fbr_7dRzwoOieF4", tc: "00:00:21", title: "Tiger gaze inside smoke", size: "Extreme Close-Up", angle: "Eye Level", move: "Static" },
+        "04": { img: "https://lh3.googleusercontent.com/aida/ALJJyrD2uHMBT2d_xIymn-NAqkNRSbut0AiPFe0_tdZ3XyuLdP82v_LkpnIV1bOHI5u1WdVnxhiIdQf7q7Y-BvMEayUWVCxncqQed7CZddYHaj9c4geBt5Bc1bgScUGr0lJuQR08bCNjgdKPvvKNxQGcsGCEtkiRc5xL6vz_tVbfgisjNVdknPwsT7PR6IIyOxCPSSVhfQAp1cakyM_cIGkjO4qmKHrctx5xLtr0xlyxpzxBwEPNNRhvJygUpN_alQ", tc: "00:00:25", title: "Animal reveal", size: "Wide Shot", angle: "Low Angle", move: "Crane" },
+        "05": { img: "https://lh3.googleusercontent.com/aida/ALJJyrDzJKn3cXJI5n1FnFfcpnB_ahTS6kK8HOy-rI0ZDPHcCfSQpcnfIz2K34eilI7LkrwBz10EqPs8X24wZzVnxrV0oxYX9_x_EAdnGbhkIrMfAg0WrRMzj1uM9ZtBRzHcaQd1BD4DW1qoVHa9Uzc719hQpzpPyIItP3v2e9KCGklHvQW71QUScPMLXomEOvKqAE9ugJ1Im6PhtpuetEOyTO1C8D3z9hHHNI8Gg69Z6Nzo0HFPPmEwLWRR-M7uMJPVVI06", tc: "00:00:34", title: "Courtyard panic", size: "Wide Shot", angle: "High Angle", move: "Tracking" }
+      };
+
+      const captureBtn = document.getElementById("capture-frame-btn");
+      const toast = document.getElementById("capture-toast");
+      const saveBtn = document.getElementById("save-shot-btn");
+      const saveBadge = document.getElementById("save-status-badge");
+
+      if (captureBtn && toast) {
+        captureBtn.addEventListener("click", () => {
+          toast.classList.remove("hidden");
+          toast.classList.add("inline-flex");
+          setTimeout(() => {
+            toast.classList.add("hidden");
+            toast.classList.remove("inline-flex");
+          }, 2200);
+        });
+      }
+
+      if (saveBtn && saveBadge) {
+        saveBtn.addEventListener("click", () => {
+          saveBadge.textContent = "PROJECT SAVED";
+          saveBadge.classList.remove("bg-surface", "text-on-surface-variant", "border-outline");
+          saveBadge.classList.add("bg-success", "text-on-success", "border-success");
+        });
+      }
+
+      document.querySelectorAll(".shot-card, .strip-marker").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.getAttribute("data-shot");
+          const s = shots[id];
+          if (!s) return;
+          document.getElementById("active-player-frame").src = s.img;
+          document.getElementById("current-timestamp").textContent = s.tc;
+          document.getElementById("player-overlay-tc").textContent = s.tc;
+          document.getElementById("strip-timestamp").textContent = s.tc + " / 03:07:14";
+          document.getElementById("progress-shot-counter").textContent = id + " / 12";
+          document.getElementById("panel-shot-heading").textContent = "Shot " + id + " — " + s.title;
+          document.getElementById("field-shot-number").value = id;
+          document.getElementById("field-timestamp").value = s.tc;
+          document.getElementById("field-shot-title").value = s.title;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
